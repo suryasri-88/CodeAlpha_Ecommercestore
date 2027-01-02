@@ -1,0 +1,13 @@
+{% extends "store/base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Checkout</h1>
+  <p style="color: #b91c1c;">{{ error }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <p>Delivery address:</p>
+    <textarea name="address" rows="4" cols="40" required></textarea>
+    <p><button type="submit">Confirm order</button></p>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Store</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6fb; color: #1f2937; }
+nav { background: #1e293b; padding: 14px 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+nav a { color: white; text-decoration: none; }
+nav .brand { font-size: 22px; font-weight: bold; margin-right: auto; }
+nav form { margin: 0; }
+main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.price { font-size: 20px; font-weight: bold; color: #15803d; }
+.button, button { background: #2563eb; color: white; border: 0; border-radius: 8px; padding: 10px 16px; font-size: 15px; cursor: pointer; text-decoration: none; display: inline-block; }
+.row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding: 12px 0; }
+input, textarea { padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; max-width: 100%; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="{% url 'product_list' %}">My Store</a>
+  <a href="{% url 'cart' %}">Cart</a>
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Logout</button></form>
+  {% else %}
+    <a href="{% url 'login' %}">Login</a>
+    <a href="{% url 'register' %}">Register</a>
+  {% endif %}
+</nav>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

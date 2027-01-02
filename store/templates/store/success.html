@@ -1,0 +1,9 @@
+{% extends "store/base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Order placed!</h1>
+  <p>Order number: {{ order.pk }}</p>
+  <p class="price">Total: ₹{{ order.total }}</p>
+  <a class="button" href="{% url 'product_list' %}">Continue shopping</a>
+</div>
+{% endblock %}
